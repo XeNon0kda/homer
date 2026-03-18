@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homer Messenger</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Экраны: авторизация, регистрация, чат -->
+        <div id="auth-screen" class="screen">
+            <h2>Homer Messenger</h2>
+            <div class="tabs">
+                <button class="tab-btn active" id="login-tab">Вход</button>
+                <button class="tab-btn" id="register-tab">Регистрация</button>
+            </div>
+
+            <!-- Форма входа -->
+            <form id="login-form" class="auth-form active">
+                <input type="text" id="login-login" placeholder="Логин" required>
+                <input type="password" id="login-password" placeholder="Пароль" required>
+                <button type="submit">Войти</button>
+                <div id="login-error" class="error-message"></div>
+            </form>
+
+            <!-- Форма регистрации -->
+            <form id="register-form" class="auth-form">
+                <input type="text" id="register-login" placeholder="Логин" required>
+                <input type="password" id="register-password" placeholder="Пароль" required>
+                <input type="text" id="register-username" placeholder="Имя пользователя" required>
+                <button type="submit">Зарегистрироваться</button>
+                <div id="register-error" class="error-message"></div>
+            </form>
+        </div>
+
+        <!-- Экран чата (изначально скрыт) -->
+        <div id="chat-screen" class="screen hidden">
+            <div class="chat-header">
+                <h3>Homer Chat</h3>
+                <button id="logout-btn">Выйти</button>
+            </div>
+            <div class="chat-container">
+                <!-- Список диалогов слева -->
+                <div class="dialogues-list" id="dialogues-list">
+                    <h4>Диалоги</h4>
+                    <div id="dialogues-container"></div>
+                </div>
+                <!-- Область сообщений справа -->
+                <div class="messages-area">
+                    <div id="current-dialogue-title" class="dialogue-title"></div>
+                    <div id="messages-container"></div>
+                    <div class="message-input-area">
+                        <input type="text" id="message-text" placeholder="Введите сообщение...">
+                        <button id="send-message-btn">Отправить</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
